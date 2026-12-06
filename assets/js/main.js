@@ -161,15 +161,18 @@
         showError("Please complete the highlighted fields before sending.");
         return;
       }
+      var fields = form.elements;
 
-      var data = {
-        name: clean(form.name.value),
-        email: clean(form.email.value),
-        phone: clean(form.phone.value),
-        service: clean(form.service.value),
-        budget: clean(form.budget.value),
-        message: clean(form.message.value)
-      };
+var data = {
+    name: clean(fields.namedItem("name").value),
+    email: clean(fields.namedItem("email").value),
+    phone: clean(fields.namedItem("phone").value),
+    service: clean(fields.namedItem("service").value),
+    budget: clean(fields.namedItem("budget").value),
+    message: clean(fields.namedItem("message").value)
+};
+
+
 
       submitBtn.disabled = true;
       submitBtn.innerHTML = "Sending…";
